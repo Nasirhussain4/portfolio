@@ -1,203 +1,1121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nasir Hussain | Portfolio</title>
+    <meta name="description" content="Portfolio of Nasir Hussain — Software Engineer, Full-Stack & MERN Stack Developer, B.Tech CSE (AI & ML) undergraduate at JECRC University, Jaipur.">
+    <meta property="og:title" content="Nasir Hussain | Software Engineer & Full-Stack Developer">
+    <meta property="og:description" content="Explore Nasir Hussain's full-stack MERN projects, Cognifyz internship experience, technical skills, DSA achievements, and academic background.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#070b14">
+    <title>Nasir Hussain | Software Engineer & Full-Stack Developer</title>
+
+    <!-- Favicon (inline SVG monogram) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='url(%23g)'%3ENH%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="sty.css">
 </head>
 <body>
+    <!-- Subtle Ambient Background -->
+    <div class="bg-effects" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ================= NAVBAR ================= -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Primary Navigation">
+            <a href="#home" class="brand" aria-label="Nasir Hussain home">
+                <span class="brand-mark">NH</span>
+                <span class="brand-text">Nasir<span>.dev</span></span>
+            </a>
 
-    <header>
-        <nav>
-            <h2>Nasir Hussain</h2>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Switch light/dark theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn btn-sm btn-outline nav-resume-btn" data-open-resume>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Resume</span>
+                </button>
+
+                <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- ================= HOME ================= -->
+    <main>
+        <!-- ================= HERO ================= -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to Software Engineer Roles &amp; Opportunities</span>
+                    </div>
 
-    <section id="home">
+                    <p class="hero-eyebrow" id="greetingText">Hello, I'm</p>
 
-        <img src="IMG-20251112-WA0155.jpg" alt="Profile Photo" width="200">
+                    <h1 class="hero-title">
+                        Nasir <span class="gradient-text">Hussain</span>
+                    </h1>
 
-        <h1>Hello, I'm <span>Nasir Hussain</span></h1>
+                    <div class="role-line" aria-live="polite">
+                        <span class="role-prefix">&gt;_</span>
+                        <span id="typedRole" class="typed-role">Software Engineer</span>
+                        <span class="cursor" aria-hidden="true">|</span>
+                    </div>
 
-        <h2>FULL STACK DEVELOPER</h2>
+                    <p class="hero-subtitle">
+                        Computer Science (AI &amp; ML) undergraduate building and deploying full-stack web
+                        applications with <strong>JavaScript</strong>, <strong>React.js</strong>,
+                        <strong>Node.js</strong>, <strong>MongoDB</strong>, and <strong>REST APIs</strong>.
+                        Grounded in DSA, OOP, and DBMS with a passion for clean, scalable engineering.
+                    </p>
 
-        <p>
-            I build responsive and modern websites using
-            HTML, CSS, JavaScript , React and Next.js.
-        </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Projects</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <button type="button" class="btn btn-secondary" data-open-resume>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <span>View Resume</span>
+                        </button>
+                        <a href="NASIR HUSSAIN RESUME.pdf" download class="btn btn-ghost" title="Download resume PDF">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Download PDF</span>
+                        </a>
+                    </div>
 
-        <a href="NASIR HUSSAIN RESUME.pdf" download>
-            <button>Download Resume</button>
-        </a>
+                    <div class="social-row">
+                        <a href="https://github.com/Nasirhussain4" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub profile">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nasir-hussain-28262027d/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn profile">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://leetcode.com/u/nasirhussain805/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LeetCode profile">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <span>LeetCode</span>
+                        </a>
+                        <a href="mailto:nasirhussain805864@gmail.com" class="social-chip" aria-label="Email Nasir Hussain">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
 
-    </section>
+                <!-- Right Portrait Visual -->
+                <div class="hero-visual reveal">
+                    <div class="portrait-wrapper">
+                        <div class="portrait-glow" aria-hidden="true"></div>
+                        <div class="portrait-card">
+                            <img src="IMG-20251112-WA0155.jpg" alt="Nasir Hussain — Software Engineer portrait" class="portrait-img">
+                            <div class="portrait-overlay">
+                                <span class="portrait-name">Nasir Hussain</span>
+                                <span class="portrait-location">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    Jaipur, Rajasthan, India
+                                </span>
+                            </div>
+                        </div>
 
-    <!-- ================= ABOUT ================= -->
+                        <div class="floating-badge badge-top">
+                            <span class="badge-icon badge-cyan">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>MERN Stack</strong>
+                                <span>Full-Stack Dev</span>
+                            </div>
+                        </div>
 
-    <section id="about">
+                        <div class="floating-badge badge-bottom">
+                            <span class="badge-icon badge-emerald">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>150+ DSA</strong>
+                                <span>LeetCode Solved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <h2>About Me</h2>
+            <!-- Key Metrics Bar -->
+            <div class="container">
+                <div class="metrics-strip reveal">
+                    <div class="metric-item">
+                        <span class="metric-value" data-count="8.59" data-decimals="2">8.59</span>
+                        <span class="metric-label">B.Tech CGPA / 10</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-count="150" data-suffix="+">150+</span>
+                        <span class="metric-label">LeetCode Problems</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-count="50" data-suffix="+">50+</span>
+                        <span class="metric-label">HackerRank SQL</span>
+                    </div>
+                    <div class="metric-divider" aria-hidden="true"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">2027</span>
+                        <span class="metric-label">Graduation Year</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <p>
-            I am a Computer Science student passionate about
-            Frontend Development and Full Stack Web Development.
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">01 / About</span>
+                    <h2 class="section-title">Building Reliable, User-Focused Software</h2>
+                    <p class="section-desc">Combining full-stack engineering fundamentals with structured problem-solving.</p>
+                </div>
 
-            I enjoy creating beautiful user interfaces and solving
-            Data Structures & Algorithms problems.
-        </p>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p class="lead-para">
+                            Computer Science undergraduate with hands-on experience in building and deploying
+                            full-stack web applications using <strong>JavaScript</strong>, <strong>React.js</strong>,
+                            <strong>Node.js</strong>, and <strong>REST APIs</strong>.
+                        </p>
+                        <p>
+                            I bring a strong foundation in <strong>Data Structures &amp; Algorithms</strong>,
+                            <strong>OOP</strong>, and <strong>DBMS (SQL, MongoDB)</strong>. Through my internship at
+                            Cognifyz IT Solutions and independent full-stack projects, I focus on modular coding,
+                            debugging, responsive interface design, and end-to-end ownership.
+                        </p>
+                        <p>
+                            Currently seeking an <strong>entry-level Software Engineer role</strong> where I can
+                            apply my technical skills, collaborate with strong engineering teams, and build impactful
+                            software solutions.
+                        </p>
 
-    </section>
+                        <div class="highlight-grid">
+                            <div class="highlight-card">
+                                <span class="hl-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                </span>
+                                <h3>Full-Stack Delivery</h3>
+                                <p>End-to-end MERN apps with RESTful APIs and Vercel deployment.</p>
+                            </div>
+                            <div class="highlight-card">
+                                <span class="hl-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                    </svg>
+                                </span>
+                                <h3>Strong CS Core</h3>
+                                <p>Solid grounding in OS, DBMS, Computer Networks, OOP &amp; SQL.</p>
+                            </div>
+                            <div class="highlight-card">
+                                <span class="hl-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                    </svg>
+                                </span>
+                                <h3>Clean Problem-Solver</h3>
+                                <p>150+ LeetCode problems across graphs, DP, binary search &amp; greedy.</p>
+                            </div>
+                        </div>
+                    </div>
 
-    <!-- ================= SKILLS ================= -->
+                    <!-- Terminal Profile Card -->
+                    <aside class="terminal-card reveal" aria-label="Developer profile summary">
+                        <div class="terminal-bar">
+                            <div class="term-dots" aria-hidden="true">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="term-title">nasir_profile.json</span>
+                        </div>
+                        <pre class="terminal-body"><code>{
+  <span class="tok-key">"name"</span>: <span class="tok-str">"Nasir Hussain"</span>,
+  <span class="tok-key">"role"</span>: <span class="tok-str">"Software Engineer"</span>,
+  <span class="tok-key">"specialization"</span>: <span class="tok-str">"Full-Stack / MERN"</span>,
+  <span class="tok-key">"location"</span>: <span class="tok-str">"Jaipur, Rajasthan"</span>,
+  <span class="tok-key">"education"</span>: {
+    <span class="tok-key">"degree"</span>: <span class="tok-str">"B.Tech CSE (AI &amp; ML)"</span>,
+    <span class="tok-key">"university"</span>: <span class="tok-str">"JECRC University"</span>,
+    <span class="tok-key">"graduation"</span>: <span class="tok-num">2027</span>,
+    <span class="tok-key">"cgpa"</span>: <span class="tok-num">8.59</span>
+  },
+  <span class="tok-key">"problemSolving"</span>: {
+    <span class="tok-key">"leetcode"</span>: <span class="tok-str">"150+ solved"</span>,
+    <span class="tok-key">"hackerRankSQL"</span>: <span class="tok-str">"50+ solved"</span>
+  },
+  <span class="tok-key">"openToWork"</span>: <span class="tok-bool">true</span>
+}</code></pre>
+                    </aside>
+                </div>
+            </div>
+        </section>
 
-    <section id="skills">
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">02 / Technical Skills</span>
+                    <h2 class="section-title">Languages, Stack &amp; Core Foundations</h2>
+                    <p class="section-desc">Curated toolkit across full-stack web engineering, databases, and computer science fundamentals.</p>
+                </div>
 
-        <h2>Skills</h2>
+                <!-- Skill Filter Pills -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+                    <button type="button" class="filter-pill active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
+                    <button type="button" class="filter-pill" data-skill-filter="languages" role="tab" aria-selected="false">Languages</button>
+                    <button type="button" class="filter-pill" data-skill-filter="web" role="tab" aria-selected="false">Web Stack</button>
+                    <button type="button" class="filter-pill" data-skill-filter="tools" role="tab" aria-selected="false">Databases &amp; Tools</button>
+                    <button type="button" class="filter-pill" data-skill-filter="core" role="tab" aria-selected="false">Core CS</button>
+                </div>
 
-        <div>
+                <div class="skills-grid" id="skillsGrid">
+                    <article class="skill-card reveal" data-skill-cat="languages">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </span>
+                            <h3>Languages</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">C</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+                    </article>
 
-            <div>HTML</div>
-            <div>CSS</div>
-            <div>JavaScript</div>
-            <div>React</div>
-            <div>Node.js</div>
-            <div>Express.js</div>
-            <div>MongoDB</div>
-            <div>Git</div>
-            <div>GitHub</div>
-            <div>C++</div>
+                    <article class="skill-card reveal" data-skill-cat="web">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </span>
+                            <h3>Web Development</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">REST APIs</span>
+                        </div>
+                    </article>
 
-        </div>
+                    <article class="skill-card reveal" data-skill-cat="tools">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </span>
+                            <h3>Databases</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">MongoDB (Basic)</span>
+                        </div>
+                    </article>
 
-    </section>
+                    <article class="skill-card reveal" data-skill-cat="tools">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                </svg>
+                            </span>
+                            <h3>Tools &amp; Frameworks</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">REST APIs</span>
+                        </div>
+                    </article>
 
-    <!-- ================= PROJECTS ================= -->
+                    <article class="skill-card reveal" data-skill-cat="tools">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                                </svg>
+                            </span>
+                            <h3>Platforms</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">Vercel</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Postman</span>
+                        </div>
+                    </article>
 
-    <section id="projects">
+                    <article class="skill-card reveal" data-skill-cat="core">
+                        <div class="skill-card-head">
+                            <span class="skill-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                                </svg>
+                            </span>
+                            <h3>CS Fundamentals</h3>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="skill-tag">OS</span>
+                            <span class="skill-tag">DBMS</span>
+                            <span class="skill-tag">Computer Networks (CN)</span>
+                            <span class="skill-tag">OOP</span>
+                        </div>
+                    </article>
+                </div>
 
-        <h2>Projects</h2>
+                <!-- DSA Spotlight Banner -->
+                <div class="dsa-banner reveal">
+                    <div class="dsa-left">
+                        <div class="dsa-title-row">
+                            <span class="dsa-badge">DSA</span>
+                            <h3>Data Structures &amp; Algorithms</h3>
+                        </div>
+                        <p>Solved <strong>150+ LeetCode problems</strong> spanning core algorithmic patterns:</p>
+                        <div class="tag-cloud dsa-tags">
+                            <span class="skill-tag tag-accent">Sliding Window</span>
+                            <span class="skill-tag tag-accent">Hashing</span>
+                            <span class="skill-tag tag-accent">Stacks &amp; Queues</span>
+                            <span class="skill-tag tag-accent">Greedy</span>
+                            <span class="skill-tag tag-accent">Binary Search</span>
+                            <span class="skill-tag tag-accent">Graphs</span>
+                            <span class="skill-tag tag-accent">Dynamic Programming</span>
+                            <span class="skill-tag tag-accent">Backtracking</span>
+                        </div>
+                    </div>
+                    <a href="https://leetcode.com/u/nasirhussain805/" target="_blank" rel="noopener noreferrer" class="btn btn-outline dsa-btn">
+                        <span>View LeetCode</span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-        <!-- Project 1 -->
+        <!-- ================= EXPERIENCE ================= -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">03 / Experience</span>
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-desc">Hands-on full-stack software development and independent project delivery.</p>
+                </div>
 
-        <div>
+                <div class="timeline">
+                    <article class="timeline-card reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="exp-header">
+                            <div>
+                                <div class="exp-role-row">
+                                    <h3>Web Development Intern</h3>
+                                    <span class="badge-live">Internship</span>
+                                </div>
+                                <p class="exp-company">Cognifyz IT Solutions Pvt. Ltd. &middot; <span>Maharashtra, India</span></p>
+                            </div>
+                            <span class="exp-date">July 2026 – Aug 2026</span>
+                        </div>
 
-            <h3>HRMS -pending to upload</h3>
-            <img src="images/hrms.png" alt="HRMS Project" width="300">
-            <p>
-                Human Resource Management System with employee,
-                attendance and leave management.
-            </p>
+                        <div class="exp-project-box">
+                            <div class="exp-project-head">
+                                <span class="exp-project-label">Featured Deliverable: <strong>Task Tracker — Modern Productivity Dashboard</strong></span>
+                                <div class="exp-project-links">
+                                    <a href="https://github.com/Nasirhussain4/task-tracker-mern" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                                    <a href="https://task-tracker-five-green.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+                                </div>
+                            </div>
+                        </div>
 
-            <p>
-                <strong>Tech Stack:</strong>
-                React | Node.js | Express | MongoDB
-            </p>
+                        <ul class="exp-bullets">
+                            <li>Developed and deployed a full-stack <strong>Task Tracker</strong> application using the MERN stack (MongoDB, Express.js, React.js, Node.js).</li>
+                            <li>Implemented complete <strong>CRUD operations</strong> through RESTful APIs for seamless task creation, updating, organization, and tracking.</li>
+                            <li>Built a responsive React frontend with dynamic UI components and persistent MongoDB storage.</li>
+                            <li>Applied modular coding, debugging, and problem-solving techniques to ensure reliable application functionality.</li>
+                            <li>Independently executed the project, demonstrating strong technical proficiency and end-to-end ownership.</li>
+                        </ul>
 
-            <a href="#">GitHub</a>
+                        <div class="tag-cloud exp-tools">
+                            <span class="mini-tag">HTML</span>
+                            <span class="mini-tag">CSS</span>
+                            <span class="mini-tag">JavaScript</span>
+                            <span class="mini-tag">React.js</span>
+                            <span class="mini-tag">Node.js</span>
+                            <span class="mini-tag">Express.js</span>
+                            <span class="mini-tag">MongoDB</span>
+                            <span class="mini-tag">REST APIs</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-            |
+        <!-- ================= PROJECTS ================= -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">04 / Projects</span>
+                    <h2 class="section-title">Featured Engineering Projects</h2>
+                    <p class="section-desc">Real-world web applications deployed live with source code available on GitHub.</p>
+                </div>
 
-            <a href="#">Live Demo</a>
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+                    <button type="button" class="filter-pill active" data-project-filter="all" role="tab" aria-selected="true">All Projects</button>
+                    <button type="button" class="filter-pill" data-project-filter="fullstack" role="tab" aria-selected="false">Full-Stack / MERN</button>
+                    <button type="button" class="filter-pill" data-project-filter="frontend" role="tab" aria-selected="false">React / Frontend</button>
+                </div>
 
-        </div>
+                <div class="projects-grid">
+                    <!-- Project 1: Task Tracker (MERN) -->
+                    <article class="project-card reveal" data-project-cat="fullstack">
+                        <div class="project-preview preview-task">
+                            <div class="mock-window">
+                                <div class="mock-topbar">
+                                    <div class="mock-brand">
+                                        <span class="mock-logo-dot"></span>
+                                        <strong>Task Tracker</strong>
+                                    </div>
+                                    <span class="mock-chip">MERN Stack</span>
+                                </div>
+                                <div class="mock-kpis">
+                                    <div class="mock-kpi kpi-blue"><span>12</span><small>Total</small></div>
+                                    <div class="mock-kpi kpi-amber"><span>4</span><small>Pending</small></div>
+                                    <div class="mock-kpi kpi-green"><span>8</span><small>Done</small></div>
+                                    <div class="mock-kpi kpi-red"><span>2</span><small>High</small></div>
+                                </div>
+                                <div class="mock-progress-wrap">
+                                    <div class="mock-progress-label">
+                                        <span>Completion Progress</span>
+                                        <span>67%</span>
+                                    </div>
+                                    <div class="mock-progress-bar">
+                                        <div class="mock-progress-fill" style="width: 67%"></div>
+                                    </div>
+                                </div>
+                                <div class="mock-tasks">
+                                    <div class="mock-task">
+                                        <span class="mt-check done">✓</span>
+                                        <span class="mt-title struck">Build REST API endpoints</span>
+                                        <span class="mt-badge b-done">Completed</span>
+                                    </div>
+                                    <div class="mock-task">
+                                        <span class="mt-check done">✓</span>
+                                        <span class="mt-title struck">Connect MongoDB Atlas</span>
+                                        <span class="mt-badge b-done">Completed</span>
+                                    </div>
+                                    <div class="mock-task">
+                                        <span class="mt-check"></span>
+                                        <span class="mt-title">Add priority filters &amp; search</span>
+                                        <span class="mt-badge b-high">High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-        <hr>
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-type">Full-Stack MERN &middot; Internship</span>
+                                <span class="project-date">July 2026 – Aug 2026</span>
+                            </div>
+                            <h3 class="project-title">Task Tracker — Modern Productivity Dashboard</h3>
+                            <p class="project-desc">
+                                End-to-end productivity web app enabling full CRUD task management with priority
+                                tagging, status filtering, search, real-time completion progress, and persistent
+                                MongoDB storage via RESTful APIs.
+                            </p>
 
-        <!-- Project 2 -->
+                            <div class="tag-cloud project-tags">
+                                <span class="mini-tag">MongoDB</span>
+                                <span class="mini-tag">Express.js</span>
+                                <span class="mini-tag">React.js</span>
+                                <span class="mini-tag">Node.js</span>
+                                <span class="mini-tag">REST APIs</span>
+                            </div>
 
-        <div>
+                            <div class="project-actions">
+                                <a href="https://task-tracker-five-green.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <span>Live Demo</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/Nasirhussain4/task-tracker-mern" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                                    </svg>
+                                    <span>Source</span>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-ghost" data-project-modal="task-tracker">Details</button>
+                            </div>
+                        </div>
+                    </article>
 
-            <!-- <img src="image.png" alt="Weather App" width="300"> -->
+                    <!-- Project 2: Train Reservation System -->
+                    <article class="project-card reveal" data-project-cat="frontend">
+                        <div class="project-preview preview-train">
+                            <div class="mock-window">
+                                <div class="mock-topbar">
+                                    <div class="mock-brand">
+                                        <span class="mock-logo-dot dot-indigo"></span>
+                                        <strong>Railway App</strong>
+                                    </div>
+                                    <span class="mock-chip chip-indigo">PNR Live</span>
+                                </div>
+                                <div class="mock-route">
+                                    <div>
+                                        <small>FROM</small>
+                                        <strong>JP</strong>
+                                        <span>Jaipur</span>
+                                    </div>
+                                    <div class="mock-route-line">
+                                        <span class="line-track"></span>
+                                        <span class="train-pill">12956 SF Express</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <small>TO</small>
+                                        <strong>NDLS</strong>
+                                        <span>New Delhi</span>
+                                    </div>
+                                </div>
+                                <div class="mock-pnr-card">
+                                    <div class="pnr-row">
+                                        <span class="pnr-code">PNR: 4829105374</span>
+                                        <span class="mt-badge b-done">CNF &middot; B2-24</span>
+                                    </div>
+                                    <div class="pnr-seats">
+                                        <span class="seat-stat"><strong>Auto-Promote:</strong> Active</span>
+                                        <span class="seat-stat"><strong>WL Queue:</strong> 03</span>
+                                    </div>
+                                    <div class="seat-grid" aria-hidden="true">
+                                        <span class="seat booked"></span>
+                                        <span class="seat booked"></span>
+                                        <span class="seat booked"></span>
+                                        <span class="seat free"></span>
+                                        <span class="seat booked"></span>
+                                        <span class="seat wl"></span>
+                                        <span class="seat free"></span>
+                                        <span class="seat booked"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-            <h3>Task Manager</h3>
-             <img src="image.png" alt="Weather App" width="300">
+                        <div class="project-body">
+                            <div class="project-meta">
+                                <span class="project-type">React Application</span>
+                                <span class="project-date">Jan 2026 – Mar 2026</span>
+                            </div>
+                            <h3 class="project-title">Train Reservation System</h3>
+                            <p class="project-desc">
+                                Full-featured railway booking interface supporting ticket booking, cancellation, and
+                                PNR-based search with real-time seat allocation, waiting-list management, and
+                                automatic confirmation promotion upon cancellation.
+                            </p>
 
-            <p>
-                Check the task, pending or complete and can update task.
-            </p>
+                            <div class="tag-cloud project-tags">
+                                <span class="mini-tag">React.js</span>
+                                <span class="mini-tag">JavaScript</span>
+                                <span class="mini-tag">Component Architecture</span>
+                                <span class="mini-tag">Form Validation</span>
+                            </div>
 
-            <p>
-                <strong>Tech Stack:</strong>
-                HTML | CSS | JavaScript |React |MongoDb
-            </p>
+                            <div class="project-actions">
+                                <a href="https://railway-reservation-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                    <span>Live Demo</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/Nasirhussain4/Train-reservation-system" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                                    </svg>
+                                    <span>Source</span>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-ghost" data-project-modal="train-reservation">Details</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-            <a href="https://github.com/Nasirhussain4/task-tracker-mern">GitHub</a>
+        <!-- ================= ACHIEVEMENTS ================= -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">05 / Achievements</span>
+                    <h2 class="section-title">Recognition &amp; Certifications</h2>
+                    <p class="section-desc">Competitive selections, consistent problem-solving milestones, and verified credentials.</p>
+                </div>
 
-            |
+                <div class="achievements-grid">
+                    <article class="ach-card reveal">
+                        <span class="ach-icon ach-cyan">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                <path d="M4 22h16"></path>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                            </svg>
+                        </span>
+                        <span class="ach-kicker">Selection</span>
+                        <h3>Mavrix Technical Training</h3>
+                        <p>Selected for the Mavrix Technical Training program after clearing a competitive technical interview.</p>
+                    </article>
 
-            <a href="https://task-tracker-five-green.vercel.app/">Live Demo</a>
+                    <article class="ach-card reveal">
+                        <span class="ach-icon ach-emerald">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </span>
+                        <span class="ach-kicker">SQL &amp; DBMS</span>
+                        <h3>50+ SQL Challenges on HackerRank</h3>
+                        <p>Solved over 50 SQL query challenges on HackerRank, strengthening relational querying, joins, aggregations, and DBMS fluency.</p>
+                    </article>
 
-        </div>
+                    <article class="ach-card reveal">
+                        <span class="ach-icon ach-indigo">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                        </span>
+                        <span class="ach-kicker">Certifications</span>
+                        <h3>Samatrix.io &amp; Salesforce</h3>
+                        <p>Earned certifications in <strong>Python</strong>, <strong>Machine Learning</strong>, and <strong>Data Science</strong> from Samatrix.io, along with <strong>Salesforce</strong>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    </section>
+        <!-- ================= EDUCATION ================= -->
+        <section id="education" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">06 / Education</span>
+                    <h2 class="section-title">Academic Background</h2>
+                    <p class="section-desc">Consistent academic performance specializing in Computer Science, AI &amp; Machine Learning.</p>
+                </div>
 
-    <!-- ================= EDUCATION ================= -->
+                <div class="edu-timeline">
+                    <article class="edu-card edu-primary reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-top">
+                            <div>
+                                <span class="edu-level">Undergraduate Degree</span>
+                                <h3>B.Tech in Computer Science (AI &amp; ML)</h3>
+                                <p class="edu-school">JECRC University, Jaipur, Rajasthan</p>
+                            </div>
+                            <div class="edu-stats">
+                                <span class="edu-year">Graduate: 2027</span>
+                                <span class="edu-score">CGPA: 8.59 / 10</span>
+                            </div>
+                        </div>
+                    </article>
 
-    <section>
+                    <article class="edu-card reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-top">
+                            <div>
+                                <span class="edu-level">Higher Secondary</span>
+                                <h3>Class XII, RBSE</h3>
+                                <p class="edu-school">Marwar International Academy, Rajasthan, India</p>
+                            </div>
+                            <div class="edu-stats">
+                                <span class="edu-year">Passing Year: 2022</span>
+                                <span class="edu-score">Percentage: 83.6%</span>
+                            </div>
+                        </div>
+                    </article>
 
-        <h2>Education</h2>
+                    <article class="edu-card reveal">
+                        <div class="edu-dot" aria-hidden="true"></div>
+                        <div class="edu-top">
+                            <div>
+                                <span class="edu-level">Secondary</span>
+                                <h3>Class X, RBSE</h3>
+                                <p class="edu-school">Marwar International Academy, Rajasthan, India</p>
+                            </div>
+                            <div class="edu-stats">
+                                <span class="edu-year">Passing Year: 2020</span>
+                                <span class="edu-score">Percentage: 78.6%</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-        <h3>Bachelor of Technology</h3>
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">07 / Contact</span>
+                    <h2 class="section-title">Let's Build Something Impactful</h2>
+                    <p class="section-desc">Open to entry-level Software Engineer roles, internships, and collaborative web projects.</p>
+                </div>
 
-        <p>Computer Science Engineering</p>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <div class="contact-card">
+                            <span class="c-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </span>
+                            <div class="c-body">
+                                <small>Email</small>
+                                <a href="mailto:nasirhussain805864@gmail.com">nasirhussain805864@gmail.com</a>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="nasirhussain805864@gmail.com" aria-label="Copy email address" title="Copy email">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
 
-        <p>Expected Graduation: 2027</p>
+                        <div class="contact-card">
+                            <span class="c-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </span>
+                            <div class="c-body">
+                                <small>Phone</small>
+                                <a href="tel:+918058641881">+91-8058641881</a>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="+91-8058641881" aria-label="Copy phone number" title="Copy phone">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
 
-    </section>
+                        <div class="contact-card">
+                            <span class="c-icon">
+                                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <div class="c-body">
+                                <small>Location</small>
+                                <span>Jaipur, Rajasthan, India</span>
+                            </div>
+                        </div>
 
-    <!-- ================= CONTACT ================= -->
+                        <div class="contact-profiles">
+                            <a href="https://www.linkedin.com/in/nasir-hussain-28262027d/" target="_blank" rel="noopener noreferrer" class="profile-link">
+                                LinkedIn ↗
+                            </a>
+                            <a href="https://github.com/Nasirhussain4" target="_blank" rel="noopener noreferrer" class="profile-link">
+                                GitHub ↗
+                            </a>
+                            <a href="https://leetcode.com/u/nasirhussain805/" target="_blank" rel="noopener noreferrer" class="profile-link">
+                                LeetCode ↗
+                            </a>
+                        </div>
+                    </div>
 
-    <section id="contact">
-
-        <h2>Contact Me</h2>
-
-        <p>Email : nasirhussain805864@gmail.com</p>
-
-        <p>Phone : +91 8058641881</p>
-
-        <p>
-            GitHub :
-            <a href="https://github.com/Nasirhussain4">
-                github.com/Nasirhussain4
-            </a>
-        </p>
-
-        <p>
-            LinkedIn :
-            <a href="https://www.linkedin.com/in/nasir-hussain-28262027d/">
-                linkedin.com/in/nasir-hussain-28262027d/
-            </a>
-        </p>
-
-    </section>
+                    <form class="contact-form reveal" id="contactForm" novalidate>
+                        <h3>Send a Quick Message</h3>
+                        <p class="form-note">Opens your email client pre-addressed to Nasir Hussain.</p>
+                        <div class="form-row">
+                            <label for="senderName">Your Name</label>
+                            <input type="text" id="senderName" name="name" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="senderEmail">Your Email</label>
+                            <input type="email" id="senderEmail" name="email" placeholder="jane@company.com" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="senderMessage">Message</label>
+                            <textarea id="senderMessage" name="message" rows="4" placeholder="Hi Nasir, I'd love to discuss an opportunity..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Compose Email</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-        <hr>
-
-        <p>
-            © 2026 Nasir Hussain | All Rights Reserved
-        </p>
-
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark sm">NH</span>
+                <div>
+                    <strong>Nasir Hussain</strong>
+                    <p>Software Engineer &middot; Full-Stack MERN Developer</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-copy" id="footerCopy">&copy; 2026 Nasir Hussain. All rights reserved.</p>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Back to Top Button -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= PROJECT DETAILS MODAL ================= -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+            <div id="projectModalContent"></div>
+        </div>
+    </div>
+
+    <!-- ================= RESUME PREVIEW MODAL ================= -->
+    <div class="modal-backdrop" id="resumeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+        <div class="modal-panel modal-wide">
+            <div class="resume-modal-toolbar no-print">
+                <h2 id="resumeModalTitle">Resume Preview (Updated)</h2>
+                <div class="resume-toolbar-actions">
+                    <button type="button" class="btn btn-sm btn-primary" id="printResumeBtn">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <a href="NASIR HUSSAIN RESUME.pdf" download class="btn btn-sm btn-outline">Download File</a>
+                    <button type="button" class="modal-close inline-close" data-close-modal aria-label="Close resume preview">&times;</button>
+                </div>
+            </div>
+
+            <div class="resume-sheet" id="resumeSheet">
+                <div class="rs-header">
+                    <h1>NASIR HUSSAIN</h1>
+                    <p class="rs-role">Software Engineer | Full-Stack Developer | MERN Stack</p>
+                    <p class="rs-contact">
+                        +91-8058641881 &nbsp;|&nbsp;
+                        <a href="mailto:nasirhussain805864@gmail.com">nasirhussain805864@gmail.com</a> &nbsp;|&nbsp;
+                        <a href="https://www.linkedin.com/in/nasir-hussain-28262027d/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;|&nbsp;
+                        <a href="https://github.com/Nasirhussain4" target="_blank" rel="noopener noreferrer">github.com/Nasirhussain4</a> &nbsp;|&nbsp;
+                        <a href="https://leetcode.com/u/nasirhussain805/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                    </p>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Summary</h3>
+                    <p>Computer Science undergraduate with hands-on experience in building and deploying full-stack web applications using JavaScript, React.js, Node.js, and REST APIs. Strong foundation in Data Structures &amp; Algorithms, OOP, and DBMS (SQL, MongoDB). Skilled in problem-solving, debugging, and collaborative development. Seeking an entry-level Software Engineer role to apply technical skills and build impactful software solutions.</p>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li><strong>Languages:</strong> C, C++, Java, JavaScript</li>
+                        <li><strong>Databases:</strong> SQL, MongoDB (Basic)</li>
+                        <li><strong>Web Development:</strong> HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, REST APIs</li>
+                        <li><strong>Tools &amp; Frameworks:</strong> Flask, Git, GitHub, REST APIs</li>
+                        <li><strong>Platforms:</strong> Vercel, VS Code, Postman</li>
+                        <li><strong>CS Fundamentals:</strong> OS, DBMS, CN, OOP</li>
+                        <li><strong>DSA:</strong> Solved 150+ LeetCode problems (Sliding Window, Hashing, Stacks &amp; Queues, Greedy, Binary Search, Graphs, DP, Backtracking)</li>
+                    </ul>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Experience</h3>
+                    <div class="rs-row">
+                        <strong>Web Development Intern — Cognifyz IT Solutions Pvt. Ltd. (Maharashtra, India)</strong>
+                        <span>July 2026 – Aug 2026</span>
+                    </div>
+                    <p class="rs-meta">
+                        Tools: HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, REST APIs &middot;
+                        Project: Task Tracker (<a href="https://github.com/Nasirhussain4/task-tracker-mern" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://task-tracker-five-green.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>)
+                    </p>
+                    <ul>
+                        <li>Developed and deployed a full-stack Task Tracker application using the MERN stack (MongoDB, Express.js, React.js, Node.js).</li>
+                        <li>Implemented CRUD operations through RESTful APIs for seamless task creation, updating, organization, and tracking.</li>
+                        <li>Built a responsive React frontend with dynamic UI components and persistent MongoDB storage.</li>
+                        <li>Applied modular coding, debugging, and problem-solving techniques to ensure reliable application functionality.</li>
+                        <li>Independently executed the project, demonstrating technical proficiency and ownership.</li>
+                    </ul>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Projects</h3>
+                    <div class="rs-row">
+                        <strong>Train Reservation System | React.js and JavaScript</strong>
+                        <span>Jan 2026 – Mar 2026</span>
+                    </div>
+                    <p class="rs-meta">
+                        <a href="https://github.com/Nasirhussain4/Train-reservation-system" target="_blank" rel="noopener noreferrer">GitHub Repo</a> &middot;
+                        <a href="https://railway-reservation-ten.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                    </p>
+                    <ul>
+                        <li>Developed a full-featured Train Reservation System using React.js and JavaScript, supporting ticket booking, cancellation, and PNR-based search with real-time status updates.</li>
+                        <li>Engineered real-time seat allocation and waiting-list management, including automatic seat confirmation and promotion upon ticket cancellation.</li>
+                        <li>Built a responsive, component-based frontend with reusable React components and form validation for seamless booking workflows.</li>
+                    </ul>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Achievements</h3>
+                    <ul>
+                        <li>Selected for the Mavrix Technical Training after clearing a competitive technical interview.</li>
+                        <li>Solved 50+ SQL query challenges on HackerRank.</li>
+                        <li>Earned certifications in Python, Machine Learning, and Data Science from Samatrix.io, along with Salesforce.</li>
+                    </ul>
+                </div>
+
+                <div class="rs-section">
+                    <h3>Education</h3>
+                    <div class="rs-row">
+                        <strong>B.Tech in Computer Science (AI &amp; ML) — JECRC University, Jaipur, Rajasthan</strong>
+                        <span>Graduate: 2027 | CGPA: 8.59 / 10</span>
+                    </div>
+                    <div class="rs-row">
+                        <strong>Class XII, RBSE — Marwar International Academy, Rajasthan, India</strong>
+                        <span>2022 | 83.6%</span>
+                    </div>
+                    <div class="rs-row">
+                        <strong>Class X, RBSE — Marwar International Academy, Rajasthan, India</strong>
+                        <span>2020 | 78.6%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
